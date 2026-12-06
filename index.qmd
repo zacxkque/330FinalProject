@@ -57,8 +57,83 @@ summary(fastfood_mod)
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
 
 ```{r}
-# Implement the verified extension or show its most useful result.
+ff <- fastfood %>%
+  select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
+         sodium, total_carb, fiber, sugar, protein) %>%
+  mutate(across(c(cholesterol, total_fat, sat_fat, trans_fat, sodium,
+                  total_carb, fiber, sugar, protein),
+                ~ suppressWarnings(as.numeric(as.character(.x))))) %>%
+  drop_na() %>%
+  mutate(restaurant = droplevels(factor(restaurant)))
+
+nrow(ff)
+table(ff$restaurant)
+glimpse(ff)
 ```
+
+```{r}
+library(ranger)
+
+ff %>%
+  select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
+         sodium, total_carb, fiber, sugar, protein) %>%
+  mutate(across(c(fiber, protein), as.numeric),
+         restaurant = factor(restaurant)) %>%
+  drop_na()
+cat("Rows used:", nrow(ff), "\n")
+
+metrics <- function(y, p) c(rmse = sqrt(mean((y - p)^2)),
+                            mae  = mean(abs(y - p)),
+                            r2   = 1 - sum((y - p)^2) / sum((y - mean(y))^2))
+
+# small grid tuned by OOB error inside each training fold
+grid <- expand.grid(mtry = c(2, 3, 5, 7), min.node.size = c(1, 3, 5))
+tune_rf <- function(train) {
+  oob <- map_dbl(seq_len(nrow(grid)), ~ ranger(cholesterol ~ ., train, num.trees = 500,
+                  mtry = grid$mtry[.x], min.node.size = grid$min.node.size[.x],
+                  seed = 330)$prediction.error)
+  grid[which.min(oob), ]
+}
+
+set.seed(330)
+res <- list()
+for (rep in 1:5) {
+  folds <- sample(rep(1:5, length.out = nrow(ff)))
+  for (k in 1:5) {
+    tr <- ff[folds != k, ]; te <- ff[folds == k, ]
+    best <- tune_rf(tr)
+    rf <- ranger(cholesterol ~ ., tr, num.trees = 500,
+                 mtry = best$mtry, min.node.size = best$min.node.size, seed = 330)
+    lmf <- lm(cholesterol ~ ., tr)
+    res[[length(res) + 1]] <- bind_rows(
+      c(model = "LM", rep = rep, fold = k, metrics(te$cholesterol, predict(lmf, te))),
+      c(model = "RF", rep = rep, fold = k, metrics(te$cholesterol, predict(rf, te)$predictions)))
+  }
+}
+res <- bind_rows(res) %>% mutate(across(c(rep, fold, rmse, mae, r2), as.numeric))
+
+res %>% group_by(model) %>% summarise(across(c(rmse, mae, r2), list(mean = mean, sd = sd)))
+
+# paired difference in RMSE per fold (LM - RF; positive favors RF)
+d <- res %>% select(model, rep, fold, rmse) %>% pivot_wider(names_from = model, values_from = rmse) %>%
+  mutate(diff = LM - RF)
+c(mean_diff = mean(d$diff), t.test(d$diff)$conf.int)
+
+# importance and shape, once, on the full data
+rf_full <- ranger(cholesterol ~ ., ff, num.trees = 1000, importance = "permutation", seed = 330)
+sort(rf_full$variable.importance, decreasing = TRUE)
+```
+
+```{r}
+d <- res %>% select(model, rep, fold, rmse, mae) %>%
+  pivot_wider(names_from = model, values_from = c(rmse, mae)) %>%
+  mutate(d_rmse = rmse_LM - rmse_RF, d_mae = mae_LM - mae_RF)
+
+t.test(d$d_rmse)$conf.int   # if this includes 0, RMSE difference isn't distinguishable
+t.test(d$d_mae)$conf.int
+```
+Conclusion: The linear model is a strong baseline. The random forest doesn't improve on it overall and has more variable performance across folds, though it is slightly better on typical errors (MAE). The most likely explanation is that cholesterol is close to linear in the fat variables, so the forest's flexibility adds variance more than it removes bias.
+
 
 Details are in the [AI-use record](ai-use.qmd).
 

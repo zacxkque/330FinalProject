@@ -23,6 +23,9 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 
 > We are analyzing a fast-food nutrition dataset to predict cholesterol using multiple linear regression with predictors like total fat, saturated fat, trans fat, sodium, carbs, sugars, protein, and restaurant brand. Our baseline model shows reasonable fit ($R^2$), but residual diagnostics suggest non-linearities and potential interaction effects that linear regression cannot easily capture. Propose an advanced beyond-course machine learning extension to compare against our baseline, provide the implementation steps, and explain how to evaluate it against the linear model.
 
+> *gave Claude the response table*
+Ok this is what I got from the code. It looks like the linear model outperformed the random forest, is that right?
+
 ## My decisions
 
 - **Accepted:** We will use a Random Forest Regressor as a non-parametric benchmark to capture non-linearities and multi-nutrient interactions that linear models struggle with.
