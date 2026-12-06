@@ -5,9 +5,10 @@ author: "Jessi Hales, Katherine Michael, Zach Brown"
 date: last-modified
 description: "Includes links to a concise record of AI-supported work on this project."
 ---
+
 **Narrative word count:** Replace with a number from 750 to 1,000.
 
-::: {.callout-tip}
+::: callout-tip
 This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
 :::
 
@@ -40,9 +41,93 @@ summary(fastfood_mod)
 
 **Present one method and its most useful evidence.**
 
+In order to see how the data should be transformed, the LINE assumptions should be evaluated.
+
+**Linearity**
+
 ```{r}
-# Analysis code for this part.
+fastfood |>
+  pivot_longer(
+    cols = c(calories, cal_fat, total_fat, sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein),
+    names_to = "predictor",
+    values_to = "value"
+  ) |>
+  ggplot(aes(x = value, y = cholesterol)) +
+  geom_point(alpha = 0.6) +
+  facet_wrap(~ predictor, scales = "free_x") +
+  labs(
+    x = NULL,
+    y = "Cholesterol",
+    title = "Cholesterol Compared with Every Predictor"
+  )
+
 ```
+
+```{r}
+library(car)
+avPlots(fastfood_mod, layout = c(2,5))
+
+```
+Many of the predictors do not follow the line in their respective added-variable plots. Because of this, linearity is likely violated. 
+
+**Normality**
+
+```{r}
+fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood, na.action = na.exclude)
+
+fastfood_aug <- fastfood |>
+  mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
+```
+
+```{r}
+fastfood_aug |>
+  ggplot(aes(x = residual)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 50, fill = "#d7d1c8", color = "white") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = mean(fastfood_aug$residual), sd = sd(fastfood_aug$residual)),
+    color = "#2f5f8f", linewidth = 1.1
+  ) +
+  labs(x = "Residual", y = "Density", title = "Residual histogram")
+
+fastfood_aug <- fastfood |>
+  mutate(std_residual = rstandard(fastfood_mod))
+
+ggplot(fastfood_aug, aes(sample = std_residual)) +
+  stat_qq(alpha = 0.6) +
+  stat_qq_line(color = "#2f5f8f", linewidth = 1) +
+  labs(x = "Theoretical quantiles", y = "Standardized residual quantiles", title = "Normal Q-Q plot")
+
+shapiro.test(resid(fastfood_mod))
+```
+
+Even though the residuals are centered around 0, the histogram of residuals is not normal because of an observation with a residual above 250, which skews the distribution to the right. The qq-plot also has tails that deviate from the line and the Shapiro-Wilk test has a very small p-value, so it is safe to assume that normality is violated. 
+
+**Equal Variance**
+
+```{r}
+fastfood_aug <- fastfood |>
+  mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
+
+fastfood_aug |>
+  ggplot(aes(x = fitted, y = residual)) +
+  geom_point(alpha = 0.6) +
+   geom_hline(yintercept = 0, color = "#2f5f8f") +
+  labs(x = "Fitted cholesterol", y = "Residual", title = "Residuals vs. fitted")
+
+fastfood |>
+  mutate(fitted = fitted(fastfood_mod), std_resid = rstandard(fastfood_mod)) |>
+  ggplot(aes(x = fitted, y = sqrt(abs(std_resid)))) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(se = FALSE, color = "#9b3d2e")
+
+library(lmtest)
+
+bptest(fastfood_mod)
+```
+
+The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated. 
+
 
 ### Replace with another question or finding
 
@@ -143,7 +228,7 @@ Details are in the [AI-use record](ai-use.qmd).
 
 ## Data and code
 
-- **Data:** https://www.kaggle.com/datasets/ulrikthygepedersen/fastfood-nutrition?resource=download 
-- **Repository:** https://github.com/zacxkque/330FinalProject.git
-- [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+-   **Data:** https://www.kaggle.com/datasets/ulrikthygepedersen/fastfood-nutrition?resource=download
+-   **Repository:** https://github.com/zacxkque/330FinalProject.git
+-   [AI-use record](ai-use.qmd)
+-   **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
