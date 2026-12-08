@@ -8,8 +8,6 @@ This page is a work log, not a second report. Short bullets are welcome. It is s
 
 ## Starting point
 
-**AI system and date:** Gemini, Nov 6, 2026
-
 **Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.** 
 Research Question: To what extent do nutritional components (total fat, saturated fat, trans fat, sodium, carbs, fiber, sugar, protein) and restaurant chain predict the cholesterol content in fast-food menu items?
 
@@ -21,9 +19,13 @@ Limitation of Baseline: Linear regression assumes additive, straight-line relati
 
 Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
 
+Gemini, Nov 6, 2026
+
 > We are analyzing a fast-food nutrition dataset to predict cholesterol using multiple linear regression with predictors like total fat, saturated fat, trans fat, sodium, carbs, sugars, protein, and restaurant brand. Our baseline model shows reasonable fit ($R^2$), but residual diagnostics suggest non-linearities and potential interaction effects that linear regression cannot easily capture. Propose an advanced beyond-course machine learning extension to compare against our baseline, provide the implementation steps, and explain how to evaluate it against the linear model.
 
-> *gave Claude the response table*
+Claude, Dec 5, 2026
+> *submitted above prompt to Claude (gave us the code for random forest)* 
+*gave Claude the response table*
 Ok this is what I got from the code. It looks like the linear model outperformed the random forest, is that right?
 
 ## My decisions
