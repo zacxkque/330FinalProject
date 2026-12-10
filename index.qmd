@@ -130,9 +130,65 @@ The shape of the residuals vs fitted plot does not look like a consistent vertic
 plot(fastfood_mod, which = 5)
 
 cd_fastfood <- cooks.distance(fastfood_mod)
-head(cd_fastfood)
+cutoff <- 4 / (nrow(fastfood) - 9)
 
+which(cd_fastfood > cutoff)
 ```
+A data entry error was found on row 128, where calories was inputted as 100 instead of 1000, and since that was effecting cook's distance, that row needs to be edited. 
+
+```{r}
+fastfood$calories[128] <- 1000
+fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood, na.action = na.exclude)
+plot(fastfood_mod, which = 5)
+```
+
+Now, it makes sense to recheck the assumptions that rely on checking residuals to see if anything changed. 
+
+```{r}
+fastfood_aug |>
+  ggplot(aes(x = residual)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 50, fill = "#d7d1c8", color = "white") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = mean(fastfood_aug$residual), sd = sd(fastfood_aug$residual)),
+    color = "#2f5f8f", linewidth = 1.1
+  ) +
+  labs(x = "Residual", y = "Density", title = "Residual histogram")
+
+fastfood_aug <- fastfood |>
+  mutate(std_residual = rstandard(fastfood_mod))
+
+ggplot(fastfood_aug, aes(sample = std_residual)) +
+  stat_qq(alpha = 0.6) +
+  stat_qq_line(color = "#2f5f8f", linewidth = 1) +
+  labs(x = "Theoretical quantiles", y = "Standardized residual quantiles", title = "Normal Q-Q plot")
+
+shapiro.test(resid(fastfood_mod))
+```
+
+```{r}
+fastfood_aug <- fastfood |>
+  mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
+
+fastfood_aug |>
+  ggplot(aes(x = fitted, y = residual)) +
+  geom_point(alpha = 0.6) +
+   geom_hline(yintercept = 0, color = "#2f5f8f") +
+  labs(x = "Fitted cholesterol", y = "Residual", title = "Residuals vs. fitted")
+
+fastfood |>
+  mutate(fitted = fitted(fastfood_mod), std_resid = rstandard(fastfood_mod)) |>
+  ggplot(aes(x = fitted, y = sqrt(abs(std_resid)))) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(se = FALSE, color = "#9b3d2e")
+
+library(lmtest)
+
+bptest(fastfood_mod)
+```
+
+The assumptions didn't change after this because the point that is skewing things the most is not a data entry error point and is not a point that we felt we could justify removing. 
+
 
 ### Is the Model improved by adding an interaction between protein and Restaurant?
 
@@ -176,12 +232,31 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
 
 The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing this to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added.
 
-### Replace with another question or finding
+### What Predictors should we use in our final model?
 
-**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+Using LASSO regression on the interaction model, we want to see which predictors stay. 
 
 ```{r}
-# Analysis code for this part.
+ff_numeric <- ff_sub |>
+  select(where(is.numeric))
+
+fastfood_x <- model.matrix(cholesterol ~ ., data = ff_numeric)[, -1]
+fastfood_y <- ff_numeric$cholesterol
+
+glmnet_fold_id <- sample(
+  rep(seq_len(10), length.out = nrow(ff_numeric))
+)
+
+
+#lasso_cv <- glmnet::cv.glmnet(
+  #alpha = 1, standardize = TRUE,
+  #type.measure = "mse",
+  #foldid = glmnet_fold_id
+#)
+
+#lasso_cv
+#coef(lasso_cv, s = "lambda.1se")
+
 ```
 
 ## A new direction with AI
