@@ -190,6 +190,7 @@ The graph shows difference in the different resaurants slopes for protein agains
 To capture non-linearities and multi-nutrient interactions that linear models struggle with, we will create a random forest and test it against the base model to see if it improves our model.
 ```{r}
 #| include: false
+#| # clean the data
 ff <- fastfood %>%
   select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
          sodium, total_carb, fiber, sugar, protein) %>%
@@ -254,7 +255,22 @@ c(mean_diff = mean(d$diff), t.test(d$diff)$conf.int)
 
 # importance and shape, once, on the full data
 rf_full <- ranger(cholesterol ~ ., ff, num.trees = 1000,importance = "permutation", seed = 330)
+
 sort(rf_full$variable.importance, decreasing = TRUE)
+```
+
+
+```{r}
+library(randomForest)
+set.seed(330)   # randomForest uses R's RNG, not a seed argument
+rf2 <- randomForest(cholesterol ~ ., data = ff, ntree = 1000,
+                    mtry = 3, nodesize = 5, importance = TRUE)
+
+sqrt(rf2$mse[1000])            # randomForest OOB RMSE (mse holds the running OOB MSE; last entry = all 1000 trees)
+sqrt(rf_full$prediction.error) # ranger OOB RMSE
+rf2$rsq[1000]                  # randomForest OOB R-squared
+rf_full$r.squared              # ranger OOB R-squared
+
 ```
 
 ```{r}
@@ -265,6 +281,8 @@ d <- res %>% select(model, rep, fold, rmse, mae) %>%
 t.test(d$d_rmse)$conf.int   # if this includes 0, RMSE difference isn't distinguishable
 t.test(d$d_mae)$conf.int
 ```
+
+
 Conclusion: The linear model is a strong baseline. The random forest doesn't improve on it overall and has more variable performance across folds, though it is slightly better on typical errors (MAE). The most likely explanation is that cholesterol is close to linear in the fat variables, so the forest's flexibility adds variance more than it removes bias.
 
 
