@@ -26,6 +26,9 @@ Claude, Dec 5, 2026
 *gave Claude the response table*
 Ok this is what I got from the code. It looks like the linear model outperformed the random forest, is that right?
 
+Claude, Dec 10, 2026
+> Comment the code so i know what every line is doing
+
 ## My decisions
 
 - **Accepted:** We will use a Random Forest Regressor as a non-parametric benchmark to capture non-linearities and multi-nutrient interactions that linear models struggle with.
