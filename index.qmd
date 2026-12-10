@@ -134,10 +134,11 @@ head(cd_fastfood)
 
 ```
 
-### Is the Model improved by adding an interaction between protein and Restaurant?
+### Is the Model improved by adding an interaction?
 
 **Present one method and its most useful evidence.**
-We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically, restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial)
+
+We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on colesteral. 
 
 ```{r}
 # this gets rid of rows with incomplete data
@@ -174,7 +175,7 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
 
 ```
 
-The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing this to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added.
+The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved R^2 from .9141 to 0.9387 explaining nearly 2% more of the variation.
 
 ### Replace with another question or finding
 
@@ -187,10 +188,10 @@ The graph shows difference in the different resaurants slopes for protein agains
 ## A new direction with AI
 
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
-To capture non-linearities and multi-nutrient interactions that linear models struggle with, we will create a random forest and test it against the base model to see if it improves our model.
+
 ```{r}
 #| include: false
-#| # clean the data
+
 ff <- fastfood %>%
   select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
          sodium, total_carb, fiber, sugar, protein) %>%
@@ -254,7 +255,7 @@ d <- res %>% select(model, rep, fold, rmse) %>% pivot_wider(names_from = model, 
 c(mean_diff = mean(d$diff), t.test(d$diff)$conf.int)
 
 # importance and shape, once, on the full data
-rf_full <- ranger(cholesterol ~ ., ff, num.trees = 1000,importance = "permutation", seed = 330)
+rf_full <- ranger(cholesterol ~ ., ff, num.trees = 1000, importance = "permutation", seed = 330)
 
 sort(rf_full$variable.importance, decreasing = TRUE)
 ```
