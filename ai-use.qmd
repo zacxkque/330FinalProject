@@ -4,8 +4,6 @@ description: "A concise record of AI-supported work on this project."
 author: Zachary Brown, Jessi Hales, Katherine Michael
 ---
 
-This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
-
 ## Starting point
 
 **Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.** 
@@ -33,6 +31,9 @@ Ok this is what I got from the code. It looks like the linear model outperformed
 - **Accepted:** We will use a Random Forest Regressor as a non-parametric benchmark to capture non-linearities and multi-nutrient interactions that linear models struggle with.
 - **Changed:** We limited the predictors (total fat, saturated fat, trans fat, sodium, carbs, fiber, sugar, protein) and restaurant brand, rather than letting the AI include redundant items like total calories or item names.
 - **Rejected or corrected:** Rejected overly complex hyperparameter tuning suggestions
+
+- **Accepted:** Code for random forest model.
+- **Changed:** Read in the data straight from the kaggle website instead of from a local csv.
 
 **Connection to the final case study:** The Random Forest methods will be integrated into the Model Comparison and Advanced Analysis section of our final report, It will serve as a useful comparison to an OLS model.
 ## Independent verification

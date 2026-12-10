@@ -189,6 +189,7 @@ The graph shows difference in the different resaurants slopes for protein agains
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
 
 ```{r}
+#| include: false
 ff <- fastfood %>%
   select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
          sodium, total_carb, fiber, sugar, protein) %>%
