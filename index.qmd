@@ -175,7 +175,7 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
 
 ```
 
-The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added.
+The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved R^2 from .9141 to 0.9387 explaining nearly 2% more of the variation.
 
 ### Replace with another question or finding
 
