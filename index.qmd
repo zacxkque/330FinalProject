@@ -126,10 +126,13 @@ bptest(fastfood_mod)
 
 The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated. 
 
+**calculating cook's distance**
+
 ```{r}
 plot(fastfood_mod, which = 5)
 
 cd_fastfood <- cooks.distance(fastfood_mod)
+<<<<<<< Updated upstream
 cutoff <- 4 / (nrow(fastfood) - 9)
 
 which(cd_fastfood > cutoff)
@@ -227,6 +230,12 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
     color = "Restaurant"
   ) +
   theme_minimal()
+=======
+cutoff = 4/ (nrow(fastfood) - 9)
+
+head(cd_fastfood)
+sum(cd_fastfood > cutoff)
+>>>>>>> Stashed changes
 
 ```
 
