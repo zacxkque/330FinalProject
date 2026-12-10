@@ -37,9 +37,7 @@ summary(fastfood_mod)
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-### Replace with a question or finding
-
-**Present one method and its most useful evidence.**
+### Evaluating LINE assumptions
 
 In order to see how the data should be transformed, the LINE assumptions should be evaluated.
 
@@ -136,6 +134,47 @@ head(cd_fastfood)
 
 ```
 
+### Is the Model improved by adding an interaction between protein and Restaurant?
+
+**Present one method and its most useful evidence.**
+We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically, restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial)
+
+```{r}
+# this gets rid of rows with incomplete data
+ff_sub <- fastfood |>
+  drop_na(cholesterol, restaurant, calories, cal_fat, total_fat, 
+          sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)
+
+# Baseline model with Restaurant
+mod_additive <- lm(
+  cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein + restaurant,
+  data = ff_sub
+)
+
+# Interaction model that allows the protein slope to be different for different restaurants
+mod_interact <- lm(
+  cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein * restaurant,
+  data = ff_sub
+)
+
+summary(mod_interact)
+anova(mod_additive, mod_interact)
+
+# Plot of color coded interaction
+ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Relationship Between Protein and Cholesterol by Restaurant",
+    x = "Protein (g)",
+    y = "Cholesterol (mg)",
+    color = "Restaurant"
+  ) +
+  theme_minimal()
+
+```
+
+The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing this to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added.
 
 ### Replace with another question or finding
 
