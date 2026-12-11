@@ -21,6 +21,11 @@ fastfood <- RKaggle::get_dataset("ulrikthygepedersen/fastfood-nutrition")
 fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood)
 
 summary(fastfood_mod)
+
+# this gets rid of rows with incomplete data
+ff_sub <- fastfood |>
+  drop_na(cholesterol, restaurant, calories, cal_fat, total_fat, 
+          sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)
 ```
 
 ## Going beyond the baseline
@@ -179,52 +184,6 @@ bptest(fastfood_mod)
 
 The assumptions didn't change after this because the point that is skewing things the most is not a data entry error point and is not a point that we felt we could justify removing. 
 
-
-### Is the Model improved by adding an interaction?
-
-We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesteral. 
-
-```{r}
-# this gets rid of rows with incomplete data
-ff_sub <- fastfood |>
-  drop_na(cholesterol, restaurant, calories, cal_fat, total_fat, 
-          sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)
-
-# Baseline model with Restaurant
-mod_additive <- lm(
-  cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein + restaurant,
-  data = ff_sub
-)
-
-# Interaction model that allows the protein slope to be different for different restaurants
-mod_interact <- lm(
-  cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein * restaurant,
-  data = ff_sub
-)
-
-summary(mod_interact)
-anova(mod_additive, mod_interact)
-
-# Plot of color coded interaction
-ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
-  geom_point(alpha = 0.4) +
-  geom_smooth(method = "lm", se = FALSE) +
-  labs(
-    title = "Relationship Between Protein and Cholesterol by Restaurant",
-    x = "Protein (g)",
-    y = "Cholesterol (mg)",
-    color = "Restaurant"
-  ) +
-  theme_minimal()
-cutoff = 4/ (nrow(fastfood) - 9)
-
-head(cd_fastfood)
-sum(cd_fastfood > cutoff)
-
-```
-
-The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved R^2 from .9141 to 0.9387 explaining nearly 2% more of the variation.
-
 ### What Predictors should we use in our final model?
 
 Using LASSO regression on the interaction model, we want to see which predictors stay. 
@@ -249,8 +208,48 @@ lasso_cv <- glmnet::cv.glmnet(
 lasso_cv
 coef(lasso_cv, s = "lambda.1se")
 
-lasso_cv_mod <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + protein, data = ff_sub)
+lasso_cv_mod <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + total_carb + fiber + protein, data = ff_sub)
+
+summary(lasso_cv_mod)
+ 
 ```
+
+### Is the Model improved by adding an interaction?
+
+We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesteral. 
+
+```{r}
+
+
+# Baseline model with Restaurant
+mod_additive <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_carb + protein + restaurant, data = ff_sub)
+
+# Interaction model that allows the protein slope to be different for different restaurants
+mod_interact <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_carb + protein * restaurant, data = ff_sub)
+
+summary(mod_interact)
+anova(mod_additive, mod_additive)
+
+# Plot of color coded interaction
+ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Relationship Between Protein and Cholesterol by Restaurant",
+    x = "Protein (g)",
+    y = "Cholesterol (mg)",
+    color = "Restaurant"
+  ) +
+  theme_minimal()
+cutoff = 4/ (nrow(fastfood) - 9)
+
+head(cd_fastfood)
+sum(cd_fastfood > cutoff)
+
+```
+
+The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved adjusted R^2 from  0.907 to 0.9317 explaining nearly 3% more of the variation.
+
 
 ## A new direction with AI
 
