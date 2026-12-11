@@ -2669,12 +2669,14 @@ font-size: 0.88rem;
    
   <ul>
   <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
-  <li><a href="#what-the-baseline-shows" id="toc-what-the-baseline-shows" class="nav-link" data-scroll-target="#what-the-baseline-shows">What the baseline shows</a></li>
-  <li><a href="#going-beyond-the-baseline" id="toc-going-beyond-the-baseline" class="nav-link" data-scroll-target="#going-beyond-the-baseline">Going beyond the baseline</a>
+  <li><a href="#what-the-baseline-shows" id="toc-what-the-baseline-shows" class="nav-link" data-scroll-target="#what-the-baseline-shows">What the baseline shows</a>
   <ul class="collapse">
   <li><a href="#evaluating-line-assumptions" id="toc-evaluating-line-assumptions" class="nav-link" data-scroll-target="#evaluating-line-assumptions">Evaluating LINE assumptions</a></li>
-  <li><a href="#is-the-model-improved-by-adding-an-interaction" id="toc-is-the-model-improved-by-adding-an-interaction" class="nav-link" data-scroll-target="#is-the-model-improved-by-adding-an-interaction">Is the Model improved by adding an interaction?</a></li>
+  </ul></li>
+  <li><a href="#going-beyond-the-baseline" id="toc-going-beyond-the-baseline" class="nav-link" data-scroll-target="#going-beyond-the-baseline">Going beyond the baseline</a>
+  <ul class="collapse">
   <li><a href="#what-predictors-should-we-use-in-our-final-model" id="toc-what-predictors-should-we-use-in-our-final-model" class="nav-link" data-scroll-target="#what-predictors-should-we-use-in-our-final-model">What Predictors should we use in our final model?</a></li>
+  <li><a href="#is-the-model-improved-by-adding-an-interaction" id="toc-is-the-model-improved-by-adding-an-interaction" class="nav-link" data-scroll-target="#is-the-model-improved-by-adding-an-interaction">Is the Model improved by adding an interaction?</a></li>
   </ul></li>
   <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
@@ -2723,27 +2725,13 @@ font-size: 0.88rem;
 </header>
 
 
-<p><strong>Narrative word count:</strong> Replace with a number from 750 to 1,000.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.</p>
-</div>
-</div>
+<p><strong>Narrative word count:</strong> REPLACE</p>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
 <p>Can we predict cholesterol accurately from other nutritional information and the restaurant a food comes from? Which nutrients are the most influential? Answering these questions will inform consumers of fast food and spread awareness on fast food health. Our response variable is cholesterol (mg), and some of the important candidate predictors include company, calories, total fat, saturated fat, sodium, carbs, fibers, sugars, and proteins.</p>
 </section>
 <section id="what-the-baseline-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-baseline-shows">What the baseline shows</h2>
-<p><strong>Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.</strong></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -2786,17 +2774,15 @@ Residual standard error: 18.35 on 492 degrees of freedom
 Multiple R-squared:  0.9141,    Adjusted R-squared:  0.9123 
 F-statistic: 523.4 on 10 and 492 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-</div>
-<div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show a primary figure or table only if it helps answer the question.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># this gets rid of rows with incomplete data</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ff_sub <span class="ot">&lt;-</span> fastfood <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(cholesterol, restaurant, calories, cal_fat, total_fat, </span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>          sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
-<section id="going-beyond-the-baseline" class="level2">
-<h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
-<p><strong>Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.</strong></p>
+<p>In our baseline model, we predict cholesterol from calories, calories from fat, total fat, saturated fat, trans fat, sodium, total carbohydrates, fiber, sugar, and protein. Protein and trans fat were the most influential predictors of cholesterol from this model, as indicated by their high coefficients and low p-values. The R squared is 0.9141, which means 91.41% of the variation in the data is explained by the predictors. The adjusted R squared, which penalizes the model for complexity, is only slightly lower at 0.9123, suggesting that the predictors in our model are contributing significant information about the response.</p>
 <section id="evaluating-line-assumptions" class="level3">
 <h3 class="anchored" data-anchor-id="evaluating-line-assumptions">Evaluating LINE assumptions</h3>
 <p>In order to see how the data should be transformed, the LINE assumptions should be evaluated.</p>
@@ -2952,7 +2938,7 @@ BP = 141.39, df = 10, p-value &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated.</p>
-<p><strong>calculating cook’s distance</strong></p>
+<p><strong>Calculating cook’s distance</strong></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3095,107 +3081,178 @@ BP = 159.06, df = 10, p-value &lt; 2.2e-16</code></pre>
 </div>
 <p>The assumptions didn’t change after this because the point that is skewing things the most is not a data entry error point and is not a point that we felt we could justify removing.</p>
 </section>
-<section id="is-the-model-improved-by-adding-an-interaction" class="level3">
-<h3 class="anchored" data-anchor-id="is-the-model-improved-by-adding-an-interaction">Is the Model improved by adding an interaction?</h3>
-<p><strong>Present one method and its most useful evidence.</strong></p>
-<p>We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on colesteral.</p>
+</section>
+<section id="going-beyond-the-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
+<section id="what-predictors-should-we-use-in-our-final-model" class="level3">
+<h3 class="anchored" data-anchor-id="what-predictors-should-we-use-in-our-final-model">What Predictors should we use in our final model?</h3>
+<p>Using LASSO regression on the interaction model, we want to see which predictors stay.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># this gets rid of rows with incomplete data</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>ff_sub <span class="ot">&lt;-</span> fastfood <span class="sc">|&gt;</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(cholesterol, restaurant, calories, cal_fat, total_fat, </span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>          sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline model with Restaurant</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>mod_additive <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  cholesterol <span class="sc">~</span> calories <span class="sc">+</span> cal_fat <span class="sc">+</span> total_fat <span class="sc">+</span> sat_fat <span class="sc">+</span> trans_fat <span class="sc">+</span> sodium <span class="sc">+</span> total_carb <span class="sc">+</span> fiber <span class="sc">+</span> sugar <span class="sc">+</span> protein <span class="sc">+</span> restaurant,</span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> ff_sub</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Interaction model that allows the protein slope to be different for different restaurants</span></span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>mod_interact <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  cholesterol <span class="sc">~</span> calories <span class="sc">+</span> cal_fat <span class="sc">+</span> total_fat <span class="sc">+</span> sat_fat <span class="sc">+</span> trans_fat <span class="sc">+</span> sodium <span class="sc">+</span> total_carb <span class="sc">+</span> fiber <span class="sc">+</span> sugar <span class="sc">+</span> protein <span class="sc">*</span> restaurant,</span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> ff_sub</span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_interact)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fastfood_x <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(ff_sub[, <span class="fu">c</span>(<span class="st">&quot;calories&quot;</span>, <span class="st">&quot;cal_fat&quot;</span>, <span class="st">&quot;total_fat&quot;</span>, </span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;sat_fat&quot;</span>, <span class="st">&quot;trans_fat&quot;</span>, <span class="st">&quot;sodium&quot;</span>, <span class="st">&quot;total_carb&quot;</span>, <span class="st">&quot;fiber&quot;</span>, <span class="st">&quot;sugar&quot;</span>, <span class="st">&quot;protein&quot;</span>)])</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>fastfood_y <span class="ot">&lt;-</span> ff_sub<span class="sc">$</span>cholesterol</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>glmnet_fold_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="dv">10</span>), <span class="at">length.out =</span> <span class="fu">nrow</span>(ff_sub))</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>lasso_cv <span class="ot">&lt;-</span> glmnet<span class="sc">::</span><span class="fu">cv.glmnet</span>(</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> fastfood_x, <span class="at">y =</span> fastfood_y,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">standardize =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">type.measure =</span> <span class="st">&quot;mse&quot;</span>,</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">foldid =</span> glmnet_fold_id</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>lasso_cv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:  glmnet::cv.glmnet(x = fastfood_x, y = fastfood_y, type.measure = &quot;mse&quot;,      foldid = glmnet_fold_id, alpha = 1, standardize = TRUE) 
+
+Measure: Mean-Squared Error 
+
+    Lambda Index Measure    SE Nonzero
+min  0.358    55   464.2 238.6       7
+1se  7.035    23   685.8 392.8       5</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(lasso_cv, <span class="at">s =</span> <span class="st">&quot;lambda.1se&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>11 x 1 sparse Matrix of class &quot;dgCMatrix&quot;
+             lambda.1se
+(Intercept) -4.55281376
+calories     .         
+cal_fat      0.03726564
+total_fat    .         
+sat_fat      1.02877669
+trans_fat   10.23510911
+sodium       .         
+total_carb   .         
+fiber       -0.29825423
+sugar        .         
+protein      1.99681928</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>lasso_cv_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(cholesterol <span class="sc">~</span> cal_fat <span class="sc">+</span> sat_fat <span class="sc">+</span> trans_fat <span class="sc">+</span> total_carb <span class="sc">+</span> fiber <span class="sc">+</span> protein, <span class="at">data =</span> ff_sub)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lasso_cv_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-lm(formula = cholesterol ~ calories + cal_fat + total_fat + sat_fat + 
-    trans_fat + sodium + total_carb + fiber + sugar + protein * 
-    restaurant, data = ff_sub)
+lm(formula = cholesterol ~ cal_fat + sat_fat + trans_fat + total_carb + 
+    fiber + protein, data = ff_sub)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--92.647  -5.966   0.097   5.316 126.652 
+-96.287  -7.514   0.246   6.769 266.723 
 
 Coefficients:
-                                Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)                    1.328e+00  5.419e+00   0.245 0.806548    
-calories                      -2.427e-01  4.409e-02  -5.505 6.05e-08 ***
-cal_fat                        2.475e-01  6.066e-02   4.080 5.27e-05 ***
-total_fat                      7.885e-01  3.880e-01   2.032 0.042714 *  
-sat_fat                        7.029e-01  3.220e-01   2.183 0.029505 *  
-trans_fat                      6.342e+00  1.623e+00   3.906 0.000107 ***
-sodium                         7.218e-04  2.275e-03   0.317 0.751102    
-total_carb                     3.868e-01  1.802e-01   2.146 0.032379 *  
-fiber                         -7.466e-01  4.005e-01  -1.864 0.062931 .  
-sugar                          8.211e-01  1.370e-01   5.994 4.05e-09 ***
-protein                        2.987e+00  2.536e-01  11.777  &lt; 2e-16 ***
-restaurantBurger King         -3.796e+01  6.553e+00  -5.792 1.26e-08 ***
-restaurantChick Fil-A         -5.960e+00  8.358e+00  -0.713 0.476181    
-restaurantDairy Queen         -3.681e+00  7.891e+00  -0.466 0.641112    
-restaurantMcdonalds            9.184e+00  6.551e+00   1.402 0.161584    
-restaurantSonic                8.074e-01  7.416e+00   0.109 0.913350    
-restaurantSubway              -4.294e+00  6.381e+00  -0.673 0.501297    
-restaurantTaco Bell           -6.899e-01  6.563e+00  -0.105 0.916330    
-protein:restaurantBurger King  1.598e+00  2.125e-01   7.520 2.73e-13 ***
-protein:restaurantChick Fil-A  5.602e-01  2.539e-01   2.207 0.027820 *  
-protein:restaurantDairy Queen  3.301e-01  2.769e-01   1.192 0.233894    
-protein:restaurantMcdonalds    7.768e-02  1.909e-01   0.407 0.684182    
-protein:restaurantSonic        1.756e-01  2.441e-01   0.719 0.472259    
-protein:restaurantSubway       3.021e-01  2.009e-01   1.503 0.133428    
-protein:restaurantTaco Bell    4.157e-01  2.713e-01   1.532 0.126110    
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) -3.13612    2.01595  -1.556  0.12043    
+cal_fat      0.07629    0.01168   6.532 1.61e-10 ***
+sat_fat      1.05347    0.33333   3.160  0.00167 ** 
+trans_fat   10.31152    1.79436   5.747 1.59e-08 ***
+total_carb  -0.56166    0.05407 -10.388  &lt; 2e-16 ***
+fiber       -0.10619    0.38976  -0.272  0.78538    
+protein      2.50003    0.07180  34.818  &lt; 2e-16 ***
 ---
 Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
 
-Residual standard error: 15.26 on 478 degrees of freedom
-Multiple R-squared:  0.9423,    Adjusted R-squared:  0.9394 
-F-statistic: 325.4 on 24 and 478 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 18.9 on 496 degrees of freedom
+Multiple R-squared:  0.9081,    Adjusted R-squared:  0.907 
+F-statistic: 816.6 on 6 and 496 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="is-the-model-improved-by-adding-an-interaction" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-model-improved-by-adding-an-interaction">Is the Model improved by adding an interaction?</h3>
+<p>We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesteral.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline model with Restaurant</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>mod_additive <span class="ot">&lt;-</span> <span class="fu">lm</span>(cholesterol <span class="sc">~</span> cal_fat <span class="sc">+</span> sat_fat <span class="sc">+</span> trans_fat <span class="sc">+</span> fiber <span class="sc">+</span> total_carb <span class="sc">+</span> protein <span class="sc">+</span> restaurant, <span class="at">data =</span> ff_sub)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Interaction model that allows the protein slope to be different for different restaurants</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>mod_interact <span class="ot">&lt;-</span> <span class="fu">lm</span>(cholesterol <span class="sc">~</span> cal_fat <span class="sc">+</span> sat_fat <span class="sc">+</span> trans_fat <span class="sc">+</span> fiber <span class="sc">+</span> total_carb <span class="sc">+</span> protein <span class="sc">*</span> restaurant, <span class="at">data =</span> ff_sub)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_interact)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + 
+    total_carb + protein * restaurant, data = ff_sub)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-92.890  -5.624  -0.213   5.928 154.759 
+
+Coefficients:
+                               Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)                     0.83945    5.71513   0.147 0.883287    
+cal_fat                         0.07401    0.01214   6.095 2.25e-09 ***
+sat_fat                         1.10450    0.33333   3.314 0.000991 ***
+trans_fat                       6.05556    1.68704   3.589 0.000365 ***
+fiber                          -0.78687    0.42420  -1.855 0.064217 .  
+total_carb                     -0.41828    0.05011  -8.348 7.42e-16 ***
+protein                         2.10485    0.18994  11.082  &lt; 2e-16 ***
+restaurantBurger King         -40.81714    6.82782  -5.978 4.40e-09 ***
+restaurantChick Fil-A          -5.07216    8.85441  -0.573 0.567020    
+restaurantDairy Queen          -2.95786    8.32052  -0.355 0.722378    
+restaurantMcdonalds            10.85037    6.92266   1.567 0.117685    
+restaurantSonic                 1.18311    7.67985   0.154 0.877632    
+restaurantSubway               -0.88691    6.71941  -0.132 0.895046    
+restaurantTaco Bell            -0.03444    6.94696  -0.005 0.996046    
+protein:restaurantBurger King   1.75399    0.21408   8.193 2.31e-15 ***
+protein:restaurantChick Fil-A   0.50430    0.26877   1.876 0.061213 .  
+protein:restaurantDairy Queen   0.19695    0.28998   0.679 0.497353    
+protein:restaurantMcdonalds     0.07605    0.19972   0.381 0.703543    
+protein:restaurantSonic         0.07057    0.24556   0.287 0.773942    
+protein:restaurantSubway        0.17183    0.20946   0.820 0.412418    
+protein:restaurantTaco Bell     0.16262    0.28519   0.570 0.568781    
+---
+Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+
+Residual standard error: 16.2 on 482 degrees of freedom
+Multiple R-squared:  0.9344,    Adjusted R-squared:  0.9317 
+F-statistic: 343.5 on 20 and 482 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_additive, mod_interact)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_additive, mod_additive)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
-Model 1: cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + 
-    sodium + total_carb + fiber + sugar + protein + restaurant
-Model 2: cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + 
-    sodium + total_carb + fiber + sugar + protein * restaurant
-  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    
-1    485 142221                                  
-2    478 111239  7     30982 19.019 &lt; 2.2e-16 ***
----
-Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+Model 1: cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_carb + 
+    protein + restaurant
+Model 2: cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_carb + 
+    protein + restaurant
+  Res.Df    RSS Df Sum of Sq F Pr(&gt;F)
+1    489 171936                      
+2    489 171936  0         0         </code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot of color coded interaction</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ff_sub, <span class="fu">aes</span>(<span class="at">x =</span> protein, <span class="at">y =</span> cholesterol, <span class="at">color =</span> restaurant)) <span class="sc">+</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Relationship Between Protein and Cholesterol by Restaurant&quot;</span>,</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Protein (g)&quot;</span>,</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Cholesterol (mg)&quot;</span>,</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;Restaurant&quot;</span></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot of color coded interaction</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ff_sub, <span class="fu">aes</span>(<span class="at">x =</span> protein, <span class="at">y =</span> cholesterol, <span class="at">color =</span> restaurant)) <span class="sc">+</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Relationship Between Protein and Cholesterol by Restaurant&quot;</span>,</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Protein (g)&quot;</span>,</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Cholesterol (mg)&quot;</span>,</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;Restaurant&quot;</span></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -3206,9 +3263,9 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>cutoff <span class="ot">=</span> <span class="dv">4</span><span class="sc">/</span> (<span class="fu">nrow</span>(fastfood) <span class="sc">-</span> <span class="dv">9</span>)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cd_fastfood)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>cutoff <span class="ot">=</span> <span class="dv">4</span><span class="sc">/</span> (<span class="fu">nrow</span>(fastfood) <span class="sc">-</span> <span class="dv">9</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cd_fastfood)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>           1            2            3            4            5            6 
@@ -3216,41 +3273,13 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(cd_fastfood <span class="sc">&gt;</span> cutoff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(cd_fastfood <span class="sc">&gt;</span> cutoff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA</code></pre>
 </div>
 </div>
-<p>The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved R^2 from .9141 to 0.9387 explaining nearly 2% more of the variation.</p>
-</section>
-<section id="what-predictors-should-we-use-in-our-final-model" class="level3">
-<h3 class="anchored" data-anchor-id="what-predictors-should-we-use-in-our-final-model">What Predictors should we use in our final model?</h3>
-<p>Using LASSO regression on the interaction model, we want to see which predictors stay.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>ff_numeric <span class="ot">&lt;-</span> ff_sub <span class="sc">|&gt;</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.numeric))</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>fastfood_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(cholesterol <span class="sc">~</span> ., <span class="at">data =</span> ff_numeric)[, <span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>fastfood_y <span class="ot">&lt;-</span> ff_numeric<span class="sc">$</span>cholesterol</span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>glmnet_fold_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="dv">10</span>), <span class="at">length.out =</span> <span class="fu">nrow</span>(ff_numeric))</span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a><span class="co">#lasso_cv &lt;- glmnet::cv.glmnet(</span></span>
-<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">#alpha = 1, standardize = TRUE,</span></span>
-<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">#type.measure = &quot;mse&quot;,</span></span>
-<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">#foldid = glmnet_fold_id</span></span>
-<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a><span class="co">#)</span></span>
-<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="co">#lasso_cv</span></span>
-<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a><span class="co">#coef(lasso_cv, s = &quot;lambda.1se&quot;)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<p>The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved adjusted R^2 from 0.907 to 0.9317 explaining nearly 3% more of the variation.</p>
 </section>
 </section>
 <section id="a-new-direction-with-ai" class="level2">
@@ -3260,14 +3289,14 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ranger)</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>ff <span class="sc">%&gt;%</span></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cholesterol, restaurant, total_fat, sat_fat, trans_fat,</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>         sodium, total_carb, fiber, sugar, protein) <span class="sc">%&gt;%</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(fiber, protein), as.numeric),</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">restaurant =</span> <span class="fu">factor</span>(restaurant)) <span class="sc">%&gt;%</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ranger)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>ff <span class="sc">%&gt;%</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cholesterol, restaurant, total_fat, sat_fat, trans_fat,</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>         sodium, total_carb, fiber, sugar, protein) <span class="sc">%&gt;%</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(fiber, protein), as.numeric),</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">restaurant =</span> <span class="fu">factor</span>(restaurant)) <span class="sc">%&gt;%</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 503 × 10
@@ -3288,44 +3317,44 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Rows used:&quot;</span>, <span class="fu">nrow</span>(ff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Rows used:&quot;</span>, <span class="fu">nrow</span>(ff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows used: 503 </code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(y, p) <span class="fu">c</span>(<span class="at">rmse =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">mae  =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(y <span class="sc">-</span> p)),</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">r2   =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((y <span class="sc">-</span> <span class="fu">mean</span>(y))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="co"># small grid tuned by OOB error inside each training fold</span></span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">mtry =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>), <span class="at">min.node.size =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>))</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>tune_rf <span class="ot">&lt;-</span> <span class="cf">function</span>(train) {</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  oob <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(grid)), <span class="sc">~</span> <span class="fu">ranger</span>(cholesterol <span class="sc">~</span> ., train, <span class="at">num.trees =</span> <span class="dv">500</span>,</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>                  <span class="at">mtry =</span> grid<span class="sc">$</span>mtry[.x], <span class="at">min.node.size =</span> grid<span class="sc">$</span>min.node.size[.x],</span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">seed =</span> <span class="dv">330</span>)<span class="sc">$</span>prediction.error)</span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  grid[<span class="fu">which.min</span>(oob), ]</span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)</span>
-<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (rep <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>  folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(ff)))</span>
-<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>    tr <span class="ot">&lt;-</span> ff[folds <span class="sc">!=</span> k, ]; te <span class="ot">&lt;-</span> ff[folds <span class="sc">==</span> k, ]</span>
-<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>    best <span class="ot">&lt;-</span> <span class="fu">tune_rf</span>(tr)</span>
-<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a>    rf <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cholesterol <span class="sc">~</span> ., tr, <span class="at">num.trees =</span> <span class="dv">500</span>,</span>
-<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a>                 <span class="at">mtry =</span> best<span class="sc">$</span>mtry, <span class="at">min.node.size =</span> best<span class="sc">$</span>min.node.size, <span class="at">seed =</span> <span class="dv">330</span>)</span>
-<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a>    lmf <span class="ot">&lt;-</span> <span class="fu">lm</span>(cholesterol <span class="sc">~</span> ., tr)</span>
-<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a>    res[[<span class="fu">length</span>(res) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(<span class="at">model =</span> <span class="st">&quot;LM&quot;</span>, <span class="at">rep =</span> rep, <span class="at">fold =</span> k, <span class="fu">metrics</span>(te<span class="sc">$</span>cholesterol, <span class="fu">predict</span>(lmf, te))),</span>
-<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(<span class="at">model =</span> <span class="st">&quot;RF&quot;</span>, <span class="at">rep =</span> rep, <span class="at">fold =</span> k, <span class="fu">metrics</span>(te<span class="sc">$</span>cholesterol, <span class="fu">predict</span>(rf, te)<span class="sc">$</span>predictions)))</span>
-<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(res) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(rep, fold, rmse, mae, r2), as.numeric))</span>
-<span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a>res <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(model) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(rmse, mae, r2), <span class="fu">list</span>(<span class="at">mean =</span> mean, <span class="at">sd =</span> sd)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(y, p) <span class="fu">c</span>(<span class="at">rmse =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">mae  =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(y <span class="sc">-</span> p)),</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">r2   =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((y <span class="sc">-</span> <span class="fu">mean</span>(y))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="co"># small grid tuned by OOB error inside each training fold</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">mtry =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>), <span class="at">min.node.size =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>))</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>tune_rf <span class="ot">&lt;-</span> <span class="cf">function</span>(train) {</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>  oob <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(grid)), <span class="sc">~</span> <span class="fu">ranger</span>(cholesterol <span class="sc">~</span> ., train, <span class="at">num.trees =</span> <span class="dv">500</span>,</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>                  <span class="at">mtry =</span> grid<span class="sc">$</span>mtry[.x], <span class="at">min.node.size =</span> grid<span class="sc">$</span>min.node.size[.x],</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">seed =</span> <span class="dv">330</span>)<span class="sc">$</span>prediction.error)</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>  grid[<span class="fu">which.min</span>(oob), ]</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)</span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (rep <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>  folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(ff)))</span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>    tr <span class="ot">&lt;-</span> ff[folds <span class="sc">!=</span> k, ]; te <span class="ot">&lt;-</span> ff[folds <span class="sc">==</span> k, ]</span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>    best <span class="ot">&lt;-</span> <span class="fu">tune_rf</span>(tr)</span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>    rf <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cholesterol <span class="sc">~</span> ., tr, <span class="at">num.trees =</span> <span class="dv">500</span>,</span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a>                 <span class="at">mtry =</span> best<span class="sc">$</span>mtry, <span class="at">min.node.size =</span> best<span class="sc">$</span>min.node.size, <span class="at">seed =</span> <span class="dv">330</span>)</span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a>    lmf <span class="ot">&lt;-</span> <span class="fu">lm</span>(cholesterol <span class="sc">~</span> ., tr)</span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a>    res[[<span class="fu">length</span>(res) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb46-25"><a href="#cb46-25" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(<span class="at">model =</span> <span class="st">&quot;LM&quot;</span>, <span class="at">rep =</span> rep, <span class="at">fold =</span> k, <span class="fu">metrics</span>(te<span class="sc">$</span>cholesterol, <span class="fu">predict</span>(lmf, te))),</span>
+<span id="cb46-26"><a href="#cb46-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(<span class="at">model =</span> <span class="st">&quot;RF&quot;</span>, <span class="at">rep =</span> rep, <span class="at">fold =</span> k, <span class="fu">metrics</span>(te<span class="sc">$</span>cholesterol, <span class="fu">predict</span>(rf, te)<span class="sc">$</span>predictions)))</span>
+<span id="cb46-27"><a href="#cb46-27" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb46-28"><a href="#cb46-28" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb46-29"><a href="#cb46-29" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(res) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(rep, fold, rmse, mae, r2), as.numeric))</span>
+<span id="cb46-30"><a href="#cb46-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-31"><a href="#cb46-31" aria-hidden="true" tabindex="-1"></a>res <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(model) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(rmse, mae, r2), <span class="fu">list</span>(<span class="at">mean =</span> mean, <span class="at">sd =</span> sd)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 7
@@ -3336,10 +3365,10 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># paired difference in RMSE per fold (LM - RF; positive favors RF)</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> res <span class="sc">%&gt;%</span> <span class="fu">select</span>(model, rep, fold, rmse) <span class="sc">%&gt;%</span> <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> model, <span class="at">values_from =</span> rmse) <span class="sc">%&gt;%</span></span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">diff =</span> LM <span class="sc">-</span> RF)</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(d<span class="sc">$</span>diff), <span class="fu">t.test</span>(d<span class="sc">$</span>diff)<span class="sc">$</span>conf.int)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># paired difference in RMSE per fold (LM - RF; positive favors RF)</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> res <span class="sc">%&gt;%</span> <span class="fu">select</span>(model, rep, fold, rmse) <span class="sc">%&gt;%</span> <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> model, <span class="at">values_from =</span> rmse) <span class="sc">%&gt;%</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">diff =</span> LM <span class="sc">-</span> RF)</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(d<span class="sc">$</span>diff), <span class="fu">t.test</span>(d<span class="sc">$</span>diff)<span class="sc">$</span>conf.int)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code> mean_diff                       
@@ -3347,10 +3376,10 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># importance and shape, once, on the full data</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>rf_full <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cholesterol <span class="sc">~</span> ., ff, <span class="at">num.trees =</span> <span class="dv">1000</span>, <span class="at">importance =</span> <span class="st">&quot;permutation&quot;</span>, <span class="at">seed =</span> <span class="dv">330</span>)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(rf_full<span class="sc">$</span>variable.importance, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># importance and shape, once, on the full data</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>rf_full <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cholesterol <span class="sc">~</span> ., ff, <span class="at">num.trees =</span> <span class="dv">1000</span>, <span class="at">importance =</span> <span class="st">&quot;permutation&quot;</span>, <span class="at">seed =</span> <span class="dv">330</span>)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(rf_full<span class="sc">$</span>variable.importance, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   protein  total_fat    sat_fat total_carb     sodium  trans_fat restaurant 
@@ -3362,33 +3391,33 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)   <span class="co"># randomForest uses R&#39;s RNG, not a seed argument</span></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>rf2 <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(cholesterol <span class="sc">~</span> ., <span class="at">data =</span> ff, <span class="at">ntree =</span> <span class="dv">1000</span>,</span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">mtry =</span> <span class="dv">3</span>, <span class="at">nodesize =</span> <span class="dv">5</span>, <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(rf2<span class="sc">$</span>mse[<span class="dv">1000</span>])            <span class="co"># randomForest OOB RMSE (mse holds the running OOB MSE; last entry = all 1000 trees)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)   <span class="co"># randomForest uses R&#39;s RNG, not a seed argument</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>rf2 <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(cholesterol <span class="sc">~</span> ., <span class="at">data =</span> ff, <span class="at">ntree =</span> <span class="dv">1000</span>,</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">mtry =</span> <span class="dv">3</span>, <span class="at">nodesize =</span> <span class="dv">5</span>, <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(rf2<span class="sc">$</span>mse[<span class="dv">1000</span>])            <span class="co"># randomForest OOB RMSE (mse holds the running OOB MSE; last entry = all 1000 trees)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 27.91229</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(rf_full<span class="sc">$</span>prediction.error) <span class="co"># ranger OOB RMSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(rf_full<span class="sc">$</span>prediction.error) <span class="co"># ranger OOB RMSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 27.89723</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>rf2<span class="sc">$</span>rsq[<span class="dv">1000</span>]                  <span class="co"># randomForest OOB R-squared</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>rf2<span class="sc">$</span>rsq[<span class="dv">1000</span>]                  <span class="co"># randomForest OOB R-squared</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.7967864</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>rf_full<span class="sc">$</span>r.squared              <span class="co"># ranger OOB R-squared</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>rf_full<span class="sc">$</span>r.squared              <span class="co"># ranger OOB R-squared</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.7974092</code></pre>
@@ -3397,11 +3426,11 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> res <span class="sc">%&gt;%</span> <span class="fu">select</span>(model, rep, fold, rmse, mae) <span class="sc">%&gt;%</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> model, <span class="at">values_from =</span> <span class="fu">c</span>(rmse, mae)) <span class="sc">%&gt;%</span></span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">d_rmse =</span> rmse_LM <span class="sc">-</span> rmse_RF, <span class="at">d_mae =</span> mae_LM <span class="sc">-</span> mae_RF)</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(d<span class="sc">$</span>d_rmse)<span class="sc">$</span>conf.int   <span class="co"># if this includes 0, RMSE difference isn&#39;t distinguishable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> res <span class="sc">%&gt;%</span> <span class="fu">select</span>(model, rep, fold, rmse, mae) <span class="sc">%&gt;%</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> model, <span class="at">values_from =</span> <span class="fu">c</span>(rmse, mae)) <span class="sc">%&gt;%</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">d_rmse =</span> rmse_LM <span class="sc">-</span> rmse_RF, <span class="at">d_mae =</span> mae_LM <span class="sc">-</span> mae_RF)</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(d<span class="sc">$</span>d_rmse)<span class="sc">$</span>conf.int   <span class="co"># if this includes 0, RMSE difference isn&#39;t distinguishable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -5.9872548  0.7415558
@@ -3410,7 +3439,7 @@ attr(,&quot;conf.level&quot;)
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(d<span class="sc">$</span>d_mae)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(d<span class="sc">$</span>d_mae)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -0.5094573  1.3047536
