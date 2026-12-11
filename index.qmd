@@ -6,7 +6,7 @@ date: last-modified
 description: "Includes links to a concise record of AI-supported work on this project."
 ---
 
-**Narrative word count:** ADD
+**Narrative word count:** 999
 
 ## The question
 
@@ -16,7 +16,9 @@ Can we predict cholesterol accurately from other nutritional information and the
 ## What the baseline shows
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
 library(tidyverse)
 library(RKaggle)
 fastfood <- RKaggle::get_dataset("ulrikthygepedersen/fastfood-nutrition")
@@ -30,9 +32,7 @@ ff_sub <- fastfood |>
           sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)
 ```
 
-In our baseline model, we predict cholesterol from calories, calories from fat, total fat, saturated fat, trans fat, sodium, total carbohydrates, fiber, sugar, and protein. Protein and trans fat were the most influential predictors of cholesterol from this model, as indicated by their high coefficients and low p-values. The R squared is 0.9141, which means  91.41% of the variation in the data is explained by the predictors. The adjusted R squared, which penalizes the model for complexity, is only slightly lower at 0.9123, suggesting that the predictors in our model are contributing significant information about the response.
-
-# ADD Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.
+In our baseline model, we predict cholesterol from calories, calories from fat, total fat, saturated fat, trans fat, sodium, total carbohydrates, fiber, sugar, and protein. Calories, total fat, sodium, and total carbohydrates had a negative influence on cholesterol, while calories from fat, saturated fat, trans fat, fiber, sugar, and protein had a positive influence. Protein and trans fat were the most influential predictors of cholesterol from this model, as indicated by their high coefficients and low p-values. The R squared is 0.9141, which means  91.41% of the variation in the data is explained by the predictors.
 
 
 ### Evaluating LINE assumptions
@@ -42,7 +42,10 @@ In order to see how the data should be transformed, the LINE assumptions should 
 **Linearity**
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 fastfood |>
   pivot_longer(
     cols = c(calories, cal_fat, total_fat, sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein),
@@ -59,29 +62,30 @@ fastfood |>
   ) + 
   theme_minimal()
 
-```
-
-```{r}
-#| include: false
 library(car)
 avPlots(fastfood_mod, layout = c(2,5))
 
 ```
-Many of the predictors do not follow the line in their respective added-variable plots. Because of this, linearity is likely violated. 
-# ADD
+
+Based on the added variable plots and when assessing each predictor against cholesterol, there could be some concerns with linearity. The analysis can continue, but it should be preceded with caution. 
+
+**Independence**
+
+Considering that many of these fast food items come from the same restaurant, there could be some problems with independence. Menu items from the same restaurant would use similar ingredients and be prepared in a similar manner, which could mean they would have similar cholesterol. However, each of the restaurants would be independent of each other, so if we focused on the restaurant effect independence wouldn’t be a problem.  
 
 **Normality**
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood, na.action = na.exclude)
 
 fastfood_aug <- fastfood |>
   mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
-```
 
-```{r}
-#| include: false
+
 fastfood_aug |>
   ggplot(aes(x = residual)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, fill = "#d7d1c8", color = "white") +
@@ -103,13 +107,15 @@ ggplot(fastfood_aug, aes(sample = std_residual)) +
 shapiro.test(resid(fastfood_mod))
 ```
 
-Even though the residuals are centered around 0, the histogram of residuals is not normal because of an observation with a residual above 250, which skews the distribution to the right. The qq-plot also has tails that deviate from the line and the Shapiro-Wilk test has a very small p-value, so it is safe to assume that normality is violated. 
-# ADD (approximately normal, despite Shapiro-wilk bc of outlier)
+Though the Shapiro-Wilk test gives a small p-value, suggesting the residuals are not normal, it is important to look at the histogram of residuals and the qq-plot as well. The histogram of residuals is centered around 0 and looks fairly normal. The reason the Shapiro-Wilk test suggests there is no normality is likely due to a few extreme outliers. This is backed up by the qq-plot, which from the tails shows that most of the data is pretty good, and just a few outliers are making the data seem not normal.
 
 **Equal Variance**
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 fastfood_aug <- fastfood |>
   mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
 
@@ -132,41 +138,48 @@ library(lmtest)
 bptest(fastfood_mod)
 ```
 
-The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated.
-# ADD (it's not thaaaaat bad)
+The shape of the residuals vs fitted plot mostly fit a consistent horizontal spread. When looking at the scale location plot, it looked like there were some extreme variables making the trendline less flat, which was the same problem with normality. This assumption is mostly met with a few outliers drawing some concerns.
 
 
 **Calculating cook's distance**
 
 ```{r}
 residvlev = plot(fastfood_mod, which = 5)
-
-cd_fastfood <- cooks.distance(fastfood_mod)
-cutoff <- 4 / (nrow(fastfood) - 9)
 ```
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
+
+cd_fastfood <- cooks.distance(fastfood_mod)
+cutoff <- 4 / (nrow(fastfood) - 9)
+
 which(cd_fastfood > cutoff)
 
 head(cd_fastfood)
 sum(cd_fastfood > cutoff)
 ```
 
-A data entry error was found on row 128, where calories was inputted as 100 instead of 1000, and since that was effecting cook's distance, that row needs to be edited. 
-# ADD
+Because assessing normality suggested there were outliers, we looked at a residuals vs leverage plot and calculated Cook’s distance to asses these extreme values. There were 22 observations that exceeded the Cook’s distance cutoff. One of these observations was row 128, which turned out to be a data entry error, with calories reported as 100 when in reality they were 1000. We didn’t have the tools to assess whether other points should be removed, so we left the other extreme values in the model.
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
 fastfood$calories[128] <- 1000
 fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood, na.action = na.exclude)
 plot(fastfood_mod, which = 5)
 ```
 
-Now it makes sense to re-check the assumptions that rely on checking residuals to see if anything changed. 
+To see if fixing the data entry mistake made any assumptions better, normality and equal variance were re-visited. There were no major changes to either of these assumptions after this change. 
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 fastfood_aug |>
   ggplot(aes(x = residual)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, fill = "#d7d1c8", color = "white") +
@@ -190,7 +203,10 @@ shapiro.test(resid(fastfood_mod))
 ```
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 fastfood_aug <- fastfood |>
   mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
 
@@ -211,17 +227,17 @@ library(lmtest)
 bptest(fastfood_mod)
 ```
 
-The assumptions didn't change after this because the point that is skewing things the most is not a data entry error point and is not a point that we felt we could justify removing. 
-
 ## Going beyond the baseline
 
 ### What Predictors should we use in our final model?
 
-Using LASSO regression on the baseline model, we want to see which predictors stay.
-# ADD
+Because LASSO can shrink some of the coefficients from the baseline model to 0, we looked at what predictors would stay and compared this new reduced model to the baseline model. 
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 fastfood_x <- as.matrix(ff_sub[, c("calories", "cal_fat", "total_fat", 
           "sat_fat", "trans_fat", "sodium", "total_carb", "fiber", "sugar", "protein")])
 fastfood_y <- ff_sub$cholesterol
@@ -232,9 +248,7 @@ glmnet_fold_id <- sample(
  
 ```
 
-
 ```{r}
-#| include: false
 lasso_cv <- glmnet::cv.glmnet(
   x = fastfood_x, y = fastfood_y,
   alpha = 1, standardize = TRUE,
@@ -244,20 +258,30 @@ lasso_cv <- glmnet::cv.glmnet(
 lasso_cv
 coef(lasso_cv, s = "lambda.1se")
 
-lasso_cv_mod <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + total_carb + fiber + protein, data = ff_sub)
 ```
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
+lasso_cv_mod <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + total_carb + fiber + protein, data = ff_sub)
+
 summary(lasso_cv_mod)
 ```
 
-# ADD (words about LASSO)
+
+The model selected by LASSO included the predictors calories from fat, saturated fat, trans fat, total carbohydrates, fiber, and protein. The adjusted R squared from this model was 0.907, which is smaller than the adjusted R squared from the baseline model. This means that there’s a possibility that the baseline model is a better fit for the data than the LASSO model, but a conclusion cannot be made by only looking at adjusted R squared. 
+
 
 ### Is the Model improved by adding an interaction?
 
 We chose to check the interaction between restaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesterol. 
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
 # Baseline model with Restaurant
 mod_additive <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_carb + protein + restaurant, data = ff_sub)
 
@@ -266,7 +290,9 @@ mod_interact <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_c
 
 summary(mod_interact)
 anova(mod_additive, mod_additive)
+```
 
+```{r}
 # Plot of color coded interaction
 ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
   geom_point(alpha = 0.4) +
@@ -279,7 +305,6 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
   ) +
   theme_minimal()
 cutoff = 4/ (nrow(fastfood) - 9)
-
 ```
 
 The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved adjusted R^2 from  0.907 to 0.9317 explaining nearly 3% more of the variation.
@@ -287,13 +312,13 @@ The graph shows difference in the different resaurants slopes for protein agains
 
 ## A new direction with AI
 
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
-
 To capture non-linearities and multi-nutrient interactions that linear models struggle with, we will use a random forest and compare it's prediction ability to the base model.
 
 ```{r}
-#| include: false
-
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 ff <- fastfood %>%
   select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
          sodium, total_carb, fiber, sugar, protein) %>%
@@ -306,18 +331,13 @@ ff <- fastfood %>%
 nrow(ff)
 table(ff$restaurant)
 glimpse(ff)
+
+
+cat("Rows used:", nrow(ff), "\n")
 ```
 
 ```{r}
 library(ranger)
-
-ff %>%
-  select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
-         sodium, total_carb, fiber, sugar, protein) %>%
-  mutate(across(c(fiber, protein), as.numeric),
-         restaurant = factor(restaurant)) %>%
-  drop_na()
-cat("Rows used:", nrow(ff), "\n")
 
 metrics <- function(y, p) c(rmse = sqrt(mean((y - p)^2)),
                             mae  = mean(abs(y - p)),
@@ -350,7 +370,13 @@ for (rep in 1:5) {
 res <- bind_rows(res) %>% mutate(across(c(rep, fold, rmse, mae, r2), as.numeric))
 
 res %>% group_by(model) %>% summarise(across(c(rmse, mae, r2), list(mean = mean, sd = sd)))
+```
 
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+#| output: false
+#| fig-keep: none
 # paired difference in RMSE per fold (LM - RF; positive favors RF)
 d <- res %>% select(model, rep, fold, rmse) %>% pivot_wider(names_from = model, values_from = rmse) %>%
   mutate(diff = LM - RF)
@@ -360,10 +386,18 @@ c(mean_diff = mean(d$diff), t.test(d$diff)$conf.int)
 rf_full <- ranger(cholesterol ~ ., ff, num.trees = 1000, importance = "permutation", seed = 330)
 
 sort(rf_full$variable.importance, decreasing = TRUE)
-```
 
 
-```{r}
+d <- res %>% select(model, rep, fold, rmse, mae) %>%
+  pivot_wider(names_from = model, values_from = c(rmse, mae)) %>%
+  mutate(d_rmse = rmse_LM - rmse_RF, d_mae = mae_LM - mae_RF)
+
+t.test(d$d_rmse)$conf.int   # if this includes 0, RMSE difference isn't distinguishable
+t.test(d$d_mae)$conf.int
+
+
+
+#INDEPENDENT CHECK: randomForest library
 library(randomForest)
 set.seed(330)   # randomForest uses R's RNG, not a seed argument
 rf2 <- randomForest(cholesterol ~ ., data = ff, ntree = 1000,
@@ -376,30 +410,17 @@ rf_full$r.squared              # ranger OOB R-squared
 
 ```
 
-```{r}
-d <- res %>% select(model, rep, fold, rmse, mae) %>%
-  pivot_wider(names_from = model, values_from = c(rmse, mae)) %>%
-  mutate(d_rmse = rmse_LM - rmse_RF, d_mae = mae_LM - mae_RF)
-
-t.test(d$d_rmse)$conf.int   # if this includes 0, RMSE difference isn't distinguishable
-t.test(d$d_mae)$conf.int
-```
 
 
 Conclusion: The linear model is a strong baseline. The random forest doesn't improve on it overall and has more variable performance across folds, though it is slightly better on typical errors (MAE). The most likely explanation is that cholesterol is close to linear in the fat variables, so the forest's flexibility adds variance more than it removes bias.
 
-
-## Conclusion
--assumptions are not met
--use interactions
--don't use random forest
-
-
-Details are in the [AI-use record](ai-use.qmd).
-
 ## What this means
 
-**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
+We can predict cholesterol accurately given other nutritional information and the restaurant the food comes from. The most influential nutrients in predicting cholesterol are trans fat by a huge margin, followed by protein. Our final linear model uses calories from fat, saturated fat, trans fat, total carbs, fiber, and an interaction between protein and restaurant. Our adjusted R-squared ($R^2_{adj} = 0.9317$) shows that our model accounts for ~93% of the variation in cholesterol. This is helpful information because predicting cholesterol within ~16mg (our RSE) can be helpful health information. The main limitation in this observation is that it isn't experimental, so we can only speak on association and not causation. There are also some questionable LINE assumptions which could influence our data and model. A reasonable next step would be to see if a nonlinear model would improve our model. Another next step could be to include ingredients in our model so we could split up things like protein by source and see if that explains the restaurant differences.
+
+
+More details are in the [AI-use record](ai-use.qmd).
+
 
 ## Data and code
 

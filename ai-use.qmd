@@ -18,7 +18,6 @@ Limitation of Baseline: Linear regression assumes additive, straight-line relati
 Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
 
 Gemini, Nov 6, 2026
-
 > We are analyzing a fast-food nutrition dataset to predict cholesterol using multiple linear regression with predictors like total fat, saturated fat, trans fat, sodium, carbs, sugars, protein, and restaurant brand. Our baseline model shows reasonable fit ($R^2$), but residual diagnostics suggest non-linearities and potential interaction effects that linear regression cannot easily capture. Propose an advanced beyond-course machine learning extension to compare against our baseline, provide the implementation steps, and explain how to evaluate it against the linear model.
 
 Claude, Dec 5, 2026
@@ -59,7 +58,7 @@ Conclusion: All the arguments are used correctly for our dataset.
 
 ## Remaining limitation
 
-**State one important uncertainty, failure mode, or limitation that remains.** While the Random Forest model does improve typical errors, it does not significantly improve the root mean squared error or the R^2 mean.
+While the Random Forest model does improve typical errors, it does not significantly improve the root mean squared error or the R^2 mean.
 
 ## Other AI use, if any
 
