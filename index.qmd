@@ -370,6 +370,12 @@ t.test(d$d_mae)$conf.int
 Conclusion: The linear model is a strong baseline. The random forest doesn't improve on it overall and has more variable performance across folds, though it is slightly better on typical errors (MAE). The most likely explanation is that cholesterol is close to linear in the fat variables, so the forest's flexibility adds variance more than it removes bias.
 
 
+## Conclusion
+-assumptions are not met
+-use interactions
+-don't use random forest
+
+
 Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
