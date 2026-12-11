@@ -6,15 +6,17 @@ date: last-modified
 description: "Includes links to a concise record of AI-supported work on this project."
 ---
 
-**Narrative word count:** REPLACE
+**Narrative word count:** ADD
 
 ## The question
 
 Can we predict cholesterol accurately from other nutritional information and the restaurant a food comes from? Which nutrients are the most influential? Answering these questions will inform consumers of fast food and spread awareness on fast food health. Our response variable is cholesterol (mg), and some of the important candidate predictors include company, calories, total fat, saturated fat, sodium, carbs, fibers, sugars, and proteins.
 
+
 ## What the baseline shows
 
 ```{r}
+#| include: false
 library(tidyverse)
 library(RKaggle)
 fastfood <- RKaggle::get_dataset("ulrikthygepedersen/fastfood-nutrition")
@@ -30,6 +32,9 @@ ff_sub <- fastfood |>
 
 In our baseline model, we predict cholesterol from calories, calories from fat, total fat, saturated fat, trans fat, sodium, total carbohydrates, fiber, sugar, and protein. Protein and trans fat were the most influential predictors of cholesterol from this model, as indicated by their high coefficients and low p-values. The R squared is 0.9141, which means  91.41% of the variation in the data is explained by the predictors. The adjusted R squared, which penalizes the model for complexity, is only slightly lower at 0.9123, suggesting that the predictors in our model are contributing significant information about the response.
 
+# ADD Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.
+
+
 ### Evaluating LINE assumptions
 
 In order to see how the data should be transformed, the LINE assumptions should be evaluated.
@@ -37,6 +42,7 @@ In order to see how the data should be transformed, the LINE assumptions should 
 **Linearity**
 
 ```{r}
+#| include: false
 fastfood |>
   pivot_longer(
     cols = c(calories, cal_fat, total_fat, sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein),
@@ -50,20 +56,24 @@ fastfood |>
     x = NULL,
     y = "Cholesterol",
     title = "Cholesterol Compared with Every Predictor"
-  )
+  ) + 
+  theme_minimal()
 
 ```
 
 ```{r}
+#| include: false
 library(car)
 avPlots(fastfood_mod, layout = c(2,5))
 
 ```
 Many of the predictors do not follow the line in their respective added-variable plots. Because of this, linearity is likely violated. 
+# ADD
 
 **Normality**
 
 ```{r}
+#| include: false
 fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood, na.action = na.exclude)
 
 fastfood_aug <- fastfood |>
@@ -71,6 +81,7 @@ fastfood_aug <- fastfood |>
 ```
 
 ```{r}
+#| include: false
 fastfood_aug |>
   ggplot(aes(x = residual)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, fill = "#d7d1c8", color = "white") +
@@ -93,10 +104,12 @@ shapiro.test(resid(fastfood_mod))
 ```
 
 Even though the residuals are centered around 0, the histogram of residuals is not normal because of an observation with a residual above 250, which skews the distribution to the right. The qq-plot also has tails that deviate from the line and the Shapiro-Wilk test has a very small p-value, so it is safe to assume that normality is violated. 
+# ADD (approximately normal, despite Shapiro-wilk bc of outlier)
 
 **Equal Variance**
 
 ```{r}
+#| include: false
 fastfood_aug <- fastfood |>
   mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
 
@@ -104,42 +117,53 @@ fastfood_aug |>
   ggplot(aes(x = fitted, y = residual)) +
   geom_point(alpha = 0.6) +
    geom_hline(yintercept = 0, color = "#2f5f8f") +
-  labs(x = "Fitted cholesterol", y = "Residual", title = "Residuals vs. fitted")
+  labs(x = "Fitted cholesterol", y = "Residual", title = "Residuals vs. fitted")+ 
+  theme_minimal()
 
 fastfood |>
   mutate(fitted = fitted(fastfood_mod), std_resid = rstandard(fastfood_mod)) |>
   ggplot(aes(x = fitted, y = sqrt(abs(std_resid)))) +
   geom_point(alpha = 0.6) +
-  geom_smooth(se = FALSE, color = "#9b3d2e")
+  geom_smooth(se = FALSE, color = "#9b3d2e") +
+  theme_minimal()
 
 library(lmtest)
 
 bptest(fastfood_mod)
 ```
 
-The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated. 
+The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated.
+# ADD (it's not thaaaaat bad)
+
 
 **Calculating cook's distance**
 
 ```{r}
-plot(fastfood_mod, which = 5)
+residvlev = plot(fastfood_mod, which = 5)
 
 cd_fastfood <- cooks.distance(fastfood_mod)
 cutoff <- 4 / (nrow(fastfood) - 9)
-
-which(cd_fastfood > cutoff)
 ```
-A data entry error was found on row 128, where calories was inputted as 100 instead of 1000, and since that was effecting cook's distance, that row needs to be edited. 
 
 ```{r}
+#| include: false
+which(cd_fastfood > cutoff)
+```
+
+A data entry error was found on row 128, where calories was inputted as 100 instead of 1000, and since that was effecting cook's distance, that row needs to be edited. 
+# ADD
+
+```{r}
+#| include: false
 fastfood$calories[128] <- 1000
 fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans_fat + sodium + total_carb + fiber + sugar + protein, data=fastfood, na.action = na.exclude)
 plot(fastfood_mod, which = 5)
 ```
 
-Now, it makes sense to recheck the assumptions that rely on checking residuals to see if anything changed. 
+Now it makes sense to re-check the assumptions that rely on checking residuals to see if anything changed. 
 
 ```{r}
+#| include: false
 fastfood_aug |>
   ggplot(aes(x = residual)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, fill = "#d7d1c8", color = "white") +
@@ -148,7 +172,8 @@ fastfood_aug |>
     args = list(mean = mean(fastfood_aug$residual), sd = sd(fastfood_aug$residual)),
     color = "#2f5f8f", linewidth = 1.1
   ) +
-  labs(x = "Residual", y = "Density", title = "Residual histogram")
+  labs(x = "Residual", y = "Density", title = "Residual histogram") +
+  theme_minimal()
 
 fastfood_aug <- fastfood |>
   mutate(std_residual = rstandard(fastfood_mod))
@@ -162,6 +187,7 @@ shapiro.test(resid(fastfood_mod))
 ```
 
 ```{r}
+#| include: false
 fastfood_aug <- fastfood |>
   mutate(fitted = fitted(fastfood_mod), residual = resid(fastfood_mod))
 
@@ -188,9 +214,11 @@ The assumptions didn't change after this because the point that is skewing thing
 
 ### What Predictors should we use in our final model?
 
-Using LASSO regression on the interaction model, we want to see which predictors stay. 
+Using LASSO regression on the baseline model, we want to see which predictors stay.
+# ADD
 
 ```{r}
+#| include: false
 fastfood_x <- as.matrix(ff_sub[, c("calories", "cal_fat", "total_fat", 
           "sat_fat", "trans_fat", "sodium", "total_carb", "fiber", "sugar", "protein")])
 fastfood_y <- ff_sub$cholesterol
@@ -198,27 +226,33 @@ fastfood_y <- ff_sub$cholesterol
 glmnet_fold_id <- sample(
   rep(seq_len(10), length.out = nrow(ff_sub))
 )
+ 
+```
 
 
+```{r}
+#| include: false
 lasso_cv <- glmnet::cv.glmnet(
   x = fastfood_x, y = fastfood_y,
   alpha = 1, standardize = TRUE,
   type.measure = "mse",
   foldid = glmnet_fold_id
 )
-
 lasso_cv
 coef(lasso_cv, s = "lambda.1se")
 
 lasso_cv_mod <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + total_carb + fiber + protein, data = ff_sub)
-
-summary(lasso_cv_mod)
- 
 ```
+
+```{r}
+summary(lasso_cv_mod)
+```
+
+# ADD (words about LASSO)
 
 ### Is the Model improved by adding an interaction?
 
-We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesteral. 
+We chose to check the interaction between restaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesterol. 
 
 ```{r}
 
