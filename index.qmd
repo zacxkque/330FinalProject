@@ -148,6 +148,9 @@ cutoff <- 4 / (nrow(fastfood) - 9)
 ```{r}
 #| include: false
 which(cd_fastfood > cutoff)
+
+head(cd_fastfood)
+sum(cd_fastfood > cutoff)
 ```
 
 A data entry error was found on row 128, where calories was inputted as 100 instead of 1000, and since that was effecting cook's distance, that row needs to be edited. 
@@ -276,9 +279,6 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
   ) +
   theme_minimal()
 cutoff = 4/ (nrow(fastfood) - 9)
-
-head(cd_fastfood)
-sum(cd_fastfood > cutoff)
 
 ```
 
