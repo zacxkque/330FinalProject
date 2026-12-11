@@ -193,10 +193,11 @@ bptest(fastfood_mod)
 The assumptions didn't change after this because the point that is skewing things the most is not a data entry error point and is not a point that we felt we could justify removing. 
 
 
-### Is the Model improved by adding an interaction between protein and Restaurant?
+### Is the Model improved by adding an interaction?
 
 **Present one method and its most useful evidence.**
-We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically, restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial)
+
+We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on colesteral. 
 
 ```{r}
 # this gets rid of rows with incomplete data
@@ -239,7 +240,7 @@ sum(cd_fastfood > cutoff)
 
 ```
 
-The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing this to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added.
+The graph shows difference in the different resaurants slopes for protein against cholesterol. The anova test comparing the model with interaction to the baseline model has a p value of smaller than 2.2e-16 indicates that this significantly improves our model and should be added. This has improved R^2 from .9141 to 0.9387 explaining nearly 2% more of the variation.
 
 ### What Predictors should we use in our final model?
 
@@ -272,7 +273,11 @@ glmnet_fold_id <- sample(
 
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
 
+To capture non-linearities and multi-nutrient interactions that linear models struggle with, we will use a random forest and compare it's prediction ability to the base model.
+
 ```{r}
+#| include: false
+
 ff <- fastfood %>%
   select(cholesterol, restaurant, total_fat, sat_fat, trans_fat,
          sodium, total_carb, fiber, sugar, protein) %>%
@@ -337,7 +342,22 @@ c(mean_diff = mean(d$diff), t.test(d$diff)$conf.int)
 
 # importance and shape, once, on the full data
 rf_full <- ranger(cholesterol ~ ., ff, num.trees = 1000, importance = "permutation", seed = 330)
+
 sort(rf_full$variable.importance, decreasing = TRUE)
+```
+
+
+```{r}
+library(randomForest)
+set.seed(330)   # randomForest uses R's RNG, not a seed argument
+rf2 <- randomForest(cholesterol ~ ., data = ff, ntree = 1000,
+                    mtry = 3, nodesize = 5, importance = TRUE)
+
+sqrt(rf2$mse[1000])            # randomForest OOB RMSE (mse holds the running OOB MSE; last entry = all 1000 trees)
+sqrt(rf_full$prediction.error) # ranger OOB RMSE
+rf2$rsq[1000]                  # randomForest OOB R-squared
+rf_full$r.squared              # ranger OOB R-squared
+
 ```
 
 ```{r}
@@ -348,6 +368,8 @@ d <- res %>% select(model, rep, fold, rmse, mae) %>%
 t.test(d$d_rmse)$conf.int   # if this includes 0, RMSE difference isn't distinguishable
 t.test(d$d_mae)$conf.int
 ```
+
+
 Conclusion: The linear model is a strong baseline. The random forest doesn't improve on it overall and has more variable performance across folds, though it is slightly better on typical errors (MAE). The most likely explanation is that cholesterol is close to linear in the fat variables, so the forest's flexibility adds variance more than it removes bias.
 
 
