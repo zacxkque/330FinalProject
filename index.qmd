@@ -232,7 +232,7 @@ Using LASSO regression on the interaction model, we want to see which predictors
 ```{r}
 fastfood_x <- as.matrix(ff_sub[, c("calories", "cal_fat", "total_fat", 
           "sat_fat", "trans_fat", "sodium", "total_carb", "fiber", "sugar", "protein")])
-fastfood_y <- ff_numeric$cholesterol
+fastfood_y <- ff_sub$cholesterol
 
 glmnet_fold_id <- sample(
   rep(seq_len(10), length.out = nrow(ff_sub))
