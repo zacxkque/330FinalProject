@@ -6,19 +6,13 @@ date: last-modified
 description: "Includes links to a concise record of AI-supported work on this project."
 ---
 
-**Narrative word count:** Replace with a number from 750 to 1,000.
-
-::: callout-tip
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
+**Narrative word count:** REPLACE
 
 ## The question
 
 Can we predict cholesterol accurately from other nutritional information and the restaurant a food comes from? Which nutrients are the most influential? Answering these questions will inform consumers of fast food and spread awareness on fast food health. Our response variable is cholesterol (mg), and some of the important candidate predictors include company, calories, total fat, saturated fat, sodium, carbs, fibers, sugars, and proteins.
 
 ## What the baseline shows
-
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
 ```{r}
 library(tidyverse)
@@ -29,13 +23,7 @@ fastfood_mod = lm(cholesterol ~ calories + cal_fat + total_fat + sat_fat + trans
 summary(fastfood_mod)
 ```
 
-```{r}
-# Show a primary figure or table only if it helps answer the question.
-```
-
 ## Going beyond the baseline
-
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
 ### Evaluating LINE assumptions
 
@@ -126,7 +114,7 @@ bptest(fastfood_mod)
 
 The shape of the residuals vs fitted plot does not look like a consistent vertical spread. The scale-location plot does not have a flat trend line, and the Breusch-Pagan test has a very small p-value, so it is safe to assume that equal variance is violated. 
 
-**calculating cook's distance**
+**Calculating cook's distance**
 
 ```{r}
 plot(fastfood_mod, which = 5)
@@ -194,9 +182,7 @@ The assumptions didn't change after this because the point that is skewing thing
 
 ### Is the Model improved by adding an interaction?
 
-**Present one method and its most useful evidence.**
-
-We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on colesteral. 
+We chose to check the interaction between resaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesteral. 
 
 ```{r}
 # this gets rid of rows with incomplete data
