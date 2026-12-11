@@ -255,8 +255,6 @@ summary(lasso_cv_mod)
 We chose to check the interaction between restaurants and protein because protein was one of our strongest predictors and logically restaurants may vary where they get their protein source (like from eggs, milk, plant proteins, or artificial), which could greatly affect our prediction on cholesterol. 
 
 ```{r}
-
-
 # Baseline model with Restaurant
 mod_additive <- lm(cholesterol ~ cal_fat + sat_fat + trans_fat + fiber + total_carb + protein + restaurant, data = ff_sub)
 
