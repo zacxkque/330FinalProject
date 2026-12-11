@@ -132,7 +132,6 @@ The shape of the residuals vs fitted plot does not look like a consistent vertic
 plot(fastfood_mod, which = 5)
 
 cd_fastfood <- cooks.distance(fastfood_mod)
-<<<<<<< Updated upstream
 cutoff <- 4 / (nrow(fastfood) - 9)
 
 which(cd_fastfood > cutoff)
@@ -231,12 +230,10 @@ ggplot(ff_sub, aes(x = protein, y = cholesterol, color = restaurant)) +
     color = "Restaurant"
   ) +
   theme_minimal()
-=======
 cutoff = 4/ (nrow(fastfood) - 9)
 
 head(cd_fastfood)
 sum(cd_fastfood > cutoff)
->>>>>>> Stashed changes
 
 ```
 
