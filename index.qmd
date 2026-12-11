@@ -28,7 +28,7 @@ ff_sub <- fastfood |>
           sat_fat, trans_fat, sodium, total_carb, fiber, sugar, protein)
 ```
 
-## Going beyond the baseline
+In our baseline model, we predict cholesterol from calories, calories from fat, total fat, saturated fat, trans fat, sodium, total carbohydrates, fiber, sugar, and protein. Protein and trans fat were the most influential predictors of cholesterol from this model, as indicated by their high coefficients and low p-values. The R squared is 0.9141, which means  91.41% of the variation in the data is explained by the predictors. The adjusted R squared, which penalizes the model for complexity, is only slightly lower at 0.9123, suggesting that the predictors in our model are contributing significant information about the response.
 
 ### Evaluating LINE assumptions
 
@@ -183,6 +183,8 @@ bptest(fastfood_mod)
 ```
 
 The assumptions didn't change after this because the point that is skewing things the most is not a data entry error point and is not a point that we felt we could justify removing. 
+
+## Going beyond the baseline
 
 ### What Predictors should we use in our final model?
 
